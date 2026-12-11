@@ -1,6 +1,11 @@
 <div align="center">
 
-<img src="https://github.com/user-attachments/assets/8378c3ae-9eba-4354-973d-64d26ef1aa6c" alt="MiniBin icons in light and dark Windows themes" width="100%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/minibin-light-still.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/minibin-dark-still.webp">
+  <source media="(prefers-color-scheme: light)" srcset="assets/minibin-light.webp">
+  <img src="assets/minibin-dark.webp" alt="MiniBin Switcher. Light. Dark. Automatic. A Windows tray switching between light and dark, the bin icon changing colour with it." width="100%">
+</picture>
 
 <h3>Your recycle bin, matching your theme.</h3>
 
