@@ -1,18 +1,23 @@
-<img width="1600" height="834" alt="minibin final" src="https://github.com/user-attachments/assets/8378c3ae-9eba-4354-973d-64d26ef1aa6c" />
+<div align="center">
 
+<img src="https://github.com/user-attachments/assets/8378c3ae-9eba-4354-973d-64d26ef1aa6c" alt="MiniBin icons in light and dark Windows themes" width="100%">
 
-# minibin icons switcher
+<h3>Your recycle bin, matching your theme.</h3>
 
-some mini automated script to synchronize minibin icons with windows (10 and 11) system themes (light/dark mode). 
-please use it with autodarkmode.
+<p>A small script that switches MiniBin icons with Windows 10 and 11 light and dark mode.<br>Made to run with Auto Dark Mode.</p>
 
-## features
-- automatically detects minibin installation paths in appdata
-- swaps icon sets and refreshes the tray icon automatically
-- ensures the process is safely restarted to apply changes instantly
+</div>
 
-## structure
-ensure your folder is organized as follows:
+### What it does
+
+- Black icons in light mode, white icons in dark mode.
+- Restarts MiniBin, so the new icon shows right away.
+
+### Set up
+
+1. Move `MiniBin.exe` and its files to `%APPDATA%\MiniBin`. This avoids permission errors.
+2. Add your icons next to the script. They are not included.
+
 ```text
 ├── switcher.ps1
 ├── run.bat
@@ -20,28 +25,22 @@ ensure your folder is organized as follows:
     ├── black/
     └── white/
 ```
-## important: minibin setup
 
-for this script to work without permission errors, you must move your minibin installation:
+3. In Auto Dark Mode, open **Scripts**, add a script and point it to `run.bat`.
+4. In `scripts.yaml`, use single quotes around paths:
 
-    1. go to your minibin folder.
+```yaml
+Command: 'C:\path\to\your\folder\run.bat'
+ArgsLight: ["Light"]
+ArgsDark: ["Dark"]
+```
 
-    2. move minibin.exe and its files to %appdata%\minibin. (or roaming)
-    
+### Good to know
 
-## how to use with autodarkmode?
+- Each switch **deletes every `.ico` file** in `%APPDATA%\MiniBin` before copying the new set. Keep a backup of icons you want.
+- A log is written to `minibin_debug.txt` on your desktop.
+- If the empty icon still looks stock, rename or delete the `res` file in the MiniBin folder.
 
-    1. open autodarkmode and go to the scripts section.
+### Licence
 
-    2. add a new script and point it to the run.bat file in this folder.
-
-    3. in the scripts.yaml file, use single quotes for paths to avoid errors:
-    
-    Command: 'C:\path\to\your\folder\run.bat'
-    ArgsLight: ["Light"]
-    ArgsDark: ["Dark"]
-    
-    
-## notes
-- if the empty icon looks stock, rename or delete the res file in your minibin appdata folder.
-- the script uses a small delay to ensure windows finishes the theme transition before swapping icons.
+[MIT](LICENSE)
